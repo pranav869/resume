@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pranav Eashwaran G | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::-webkit-scrollbar{
+      width:8px;
+    }
+
+    body::-webkit-scrollbar-thumb{
+      background:#3b82f6;
+      border-radius:10px;
+    }
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      background:rgba(15,23,42,0.85);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    nav ul{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      list-style:none;
+      gap:35px;
+      padding:20px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0%;
+      height:2px;
+      background:#3b82f6;
+      transition:0.3s;
+    }
+
+    nav a:hover::after{
+      width:100%;
+    }
+
+    header{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      background:
+      radial-gradient(circle at top left,#2563eb33,transparent 35%),
+      radial-gradient(circle at bottom right,#7c3aed33,transparent 35%),
+      #0f172a;
+    }
+
+    .hero-box{
+      max-width:850px;
+    }
+
+    header h1{
+      font-size:5rem;
+      font-weight:700;
+      margin-bottom:10px;
+      line-height:1.1;
+    }
+
+    header h1 span{
+      color:#3b82f6;
+    }
+
+    header p{
+      color:#cbd5e1;
+      font-size:1.15rem;
+      line-height:1.8;
+      margin-top:20px;
+    }
+
+    .hero-buttons{
+      margin-top:35px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 30px;
+      border-radius:12px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .primary-btn{
+      background:#3b82f6;
+      color:white;
+    }
+
+    .primary-btn:hover{
+      transform:translateY(-4px);
+      box-shadow:0 10px 25px rgba(59,130,246,0.4);
+    }
+
+    .secondary-btn{
+      border:1px solid #3b82f6;
+      color:#3b82f6;
+    }
+
+    .secondary-btn:hover{
+      background:#3b82f6;
+      color:white;
+    }
+
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      font-size:2.7rem;
+      margin-bottom:50px;
+      text-align:center;
+      position:relative;
+    }
+
+    .section-title::after{
+      content:'';
+      width:80px;
+      height:4px;
+      background:#3b82f6;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:-12px;
+      border-radius:10px;
+    }
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .skill-card{
+      background:#1e293b;
+      padding:30px;
+      border-radius:18px;
+      transition:0.3s;
+      border:1px solid transparent;
+    }
+
+    .skill-card:hover{
+      transform:translateY(-8px);
+      border:1px solid #3b82f6;
+      box-shadow:0 10px 30px rgba(59,130,246,0.2);
+    }
+
+    .skill-card h3{
+      color:#60a5fa;
+      margin-bottom:15px;
+      font-size:1.3rem;
+    }
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .project-card{
+      background:#1e293b;
+      padding:30px;
+      border-radius:18px;
+      transition:0.3s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .project-card::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:5px;
+      background:#3b82f6;
+      top:0;
+      left:0;
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    .project-card h3{
+      color:#60a5fa;
+      margin-bottom:15px;
+    }
+
+    .project-tech{
+      margin-top:15px;
+      color:#94a3b8;
+      font-size:0.95rem;
+    }
+
+    .list-box{
+      max-width:900px;
+      margin:auto;
+    }
+
+    .list-box li{
+      background:#1e293b;
+      margin-bottom:18px;
+      padding:20px;
+      border-radius:12px;
+      list-style:none;
+      transition:0.3s;
+    }
+
+    .list-box li:hover{
+      transform:translateX(8px);
+      background:#263548;
+    }
+
+    .contact-container{
+      text-align:center;
+      background:#1e293b;
+      padding:50px;
+      border-radius:20px;
+      max-width:850px;
+      margin:auto;
+    }
+
+    .contact-container p{
+      margin-bottom:18px;
+      color:#cbd5e1;
+      font-size:1.05rem;
+    }
+
+    .contact-container a{
+      color:#60a5fa;
+      text-decoration:none;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,0.08);
+      background:#020617;
+    }
+
+    @media(max-width:768px){
+
+      header h1{
+        font-size:3rem;
+      }
+
+      header p{
+        font-size:1rem;
+      }
+
+      nav ul{
+        gap:15px;
+        font-size:13px;
+        flex-wrap:wrap;
+      }
+
+      .section-title{
+        font-size:2rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header id="about">
+
+    <div class="hero-box">
+
+      <h1>Pranav <span>Eashwaran G</span></h1>
+
+      <p>
+        B.Tech Computer Science (AI & ML) student at VIT Chennai with
+        strong interest in backend systems, cloud-native development,
+        accessibility-focused applications, and modern web technologies.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn primary-btn">View Projects</a>
+
+        <a href="https://github.com/pranav869"
+        target="_blank"
+        class="btn secondary-btn">
+        GitHub
+        </a>
+      </div>
+
+    </div>
+
+  </header>
+
+  <section id="skills">
+
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <p>C++, Java, JavaScript</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Frontend</h3>
+        <p>HTML, CSS, React.js</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Backend</h3>
+        <p>Node.js, Express.js</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Database</h3>
+        <p>PostgreSQL</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Tools</h3>
+        <p>Git, GitHub, VS Code</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="projects">
+
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>Interior Studio Website</h3>
+
+        <p>
+          Responsive interior design website with booking functionality,
+          backend APIs, and PostgreSQL integration for customer management.
+        </p>
+
+        <div class="project-tech">
+          HTML • CSS • JavaScript • PostgreSQL
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Chronolist</h3>
+
+        <p>
+          React-based To-Do application integrated with Google Calendar
+          synchronization using OAuth.
+        </p>
+
+        <div class="project-tech">
+          React.js • OAuth
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>AI Doctor</h3>
+
+        <p>
+          AI-powered healthcare application using ML and CNN-based
+          medical image analysis for disease prediction.
+        </p>
+
+        <div class="project-tech">
+          Python • ML • Deep Learning
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="achievements">
+
+    <h2 class="section-title">Achievements</h2>
+
+    <ul class="list-box">
+
+      <li>
+        Secured <strong>4th place</strong> in the Vortex Hackathon.
+      </li>
+
+      <li>
+        Implemented live doctor speech translation pipelines.
+      </li>
+
+      <li>
+        Designed sign-language accessibility support mode.
+      </li>
+
+      <li>
+        Solved <strong>100+ DSA problems</strong> on LeetCode.
+      </li>
+
+    </ul>
+
+  </section>
+
+  <section id="certifications">
+
+    <h2 class="section-title">Certifications</h2>
+
+    <ul class="list-box">
+
+      <li>Supervised Machine Learning — Stanford Online</li>
+
+      <li>Advanced Learning Algorithms — Stanford Online</li>
+
+      <li>JavaScript Certification — GUVI</li>
+
+      <li>C++ Beginner to Advanced — Udemy</li>
+
+    </ul>
+
+  </section>
+
+  <section id="contact">
+
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact-container">
+
+      <p>
+        📧
+        <a href="mailto:mainsjee237@gmail.com">
+          mainsjee237@gmail.com
+        </a>
+      </p>
+
+      <p>📱 +91 8838250227</p>
+
+      <p>
+        💻
+        <a href="https://github.com/pranav869" target="_blank">
+          github.com/pranav869
+        </a>
+      </p>
+
+      <p>
+        🔗
+        <a href="https://www.linkedin.com/in/pranav-eashwaran-g-b5b105320/"
+        target="_blank">
+        linkedin.com/in/pranav-eashwaran-g-b5b105320
+        </a>
+      </p>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Pranav Eashwaran G • Portfolio Website
+  </footer>
+
+  <script>
+
+    const sections = document.querySelectorAll("section");
+
+    window.addEventListener("scroll", () => {
+
+      sections.forEach(section => {
+
+        const top = window.scrollY;
+        const offset = section.offsetTop - 300;
+        const height = section.offsetHeight;
+
+        if(top > offset && top < offset + height){
+          section.style.opacity = "1";
+          section.style.transform = "translateY(0px)";
+        }
+
+      });
+
+    });
+
+    sections.forEach(section => {
+      section.style.opacity = "0";
+      section.style.transform = "translateY(40px)";
+      section.style.transition = "all 0.7s ease";
+    });
+
+  </script>
+
+</body>
+</html>
